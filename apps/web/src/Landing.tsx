@@ -26,6 +26,14 @@ const groups: { cat: Category; label: string; title: string; blurb: string; noun
     noun: 'image',
     tools: pick(['resize-image', 'compress-image', 'convert-image', 'crop-image', 'blur-image', 'image-metadata', 'filters-image', 'watermark-image']),
   },
+  {
+    cat: 'svg',
+    label: 'Vector graphics',
+    title: 'SVG tools',
+    blurb: 'Convert, resize, crop, optimize and inspect SVG files, all on your device.',
+    noun: 'SVG',
+    tools: pick(['convert-svg', 'optimize-svg', 'svg-metadata', 'resize-svg', 'crop-svg']),
+  },
 ]
 
 const trust = [

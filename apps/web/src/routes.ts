@@ -20,7 +20,7 @@ export type Route =
   | { page: 'notFound' }
 
 // a Record, so adding a Category without its page stops compiling
-const CATEGORY: Record<Category, true> = { pdf: true, image: true }
+const CATEGORY: Record<Category, true> = { pdf: true, image: true, svg: true }
 export const categories = Object.keys(CATEGORY) as Category[]
 const isCategory = (s: string): s is Category => Object.hasOwn(CATEGORY, s)
 

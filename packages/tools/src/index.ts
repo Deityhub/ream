@@ -37,6 +37,19 @@ import { pdfToPowerpoint } from './pdf-to-powerpoint/manifest.ts'
 import { powerpointToPdf } from './powerpoint-to-pdf/manifest.ts'
 import { excelToPdf } from './excel-to-pdf/manifest.ts'
 import { wordToPdf } from './word-to-pdf/manifest.ts'
+import { convertSvg } from './convert-svg/manifest.ts'
+import { optimizeSvg } from './optimize-svg/manifest.ts'
+import { svgMetadata } from './svg-metadata/manifest.ts'
+import { resizeSvg } from './resize-svg/manifest.ts'
+import { cropSvg } from './crop-svg/manifest.ts'
+import { rotateSvg } from './rotate-svg/manifest.ts'
+import { recolorSvg } from './recolor-svg/manifest.ts'
+import { svgToDataUri } from './svg-to-data-uri/manifest.ts'
+import { svgToPdf } from './svg-to-pdf/manifest.ts'
+import { spriteSvg } from './sprite-svg/manifest.ts'
+import { backgroundSvg } from './background-svg/manifest.ts'
+import { inlineStylesSvg } from './inline-styles-svg/manifest.ts'
+import { imageToSvg } from './image-to-svg/manifest.ts'
 
 export const tools: Tool[] = [
   mergePdf,
@@ -77,6 +90,19 @@ export const tools: Tool[] = [
   blurImage,
   filtersImage,
   meme,
+  convertSvg,
+  optimizeSvg,
+  svgMetadata,
+  resizeSvg,
+  cropSvg,
+  rotateSvg,
+  recolorSvg,
+  svgToDataUri,
+  svgToPdf,
+  spriteSvg,
+  backgroundSvg,
+  inlineStylesSvg,
+  imageToSvg,
 ]
 
 export const findTool = (id: string) => tools.find((t) => t.id === id)

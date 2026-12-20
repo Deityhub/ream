@@ -8,8 +8,8 @@ import { Link, navigate } from './router'
 import { toolPath } from './routes'
 
 const ready = tools.filter((t) => t.status === 'ready')
-const heads: Record<Filter, string> = { all: 'All tools', pdf: 'PDF tools', image: 'Image tools' }
-const titles: Record<Category, string> = { pdf: 'PDF tools', image: 'Image tools' }
+const heads: Record<Filter, string> = { all: 'All tools', pdf: 'PDF tools', image: 'Image tools', svg: 'SVG tools' }
+const titles: Record<Category, string> = { pdf: 'PDF tools', image: 'Image tools', svg: 'SVG tools' }
 
 const accepted = [...new Set(ready.flatMap((t) => t.accept))]
 
@@ -28,7 +28,7 @@ export function Home({ cat }: { cat: Filter }) {
         { title: 'Other tools', tools: shown.filter((t) => !fits(t)), dim: true },
       ]
     : cat === 'all'
-      ? (['pdf', 'image'] as const).map((c) => ({ title: titles[c], href: filterHref(c), tools: shown.filter((t) => t.category === c) }))
+      ? (['pdf', 'image', 'svg'] as const).map((c) => ({ title: titles[c], href: filterHref(c), tools: shown.filter((t) => t.category === c) }))
       : [{ tools: shown }]
 
   const open = (t: Tool) => {
@@ -102,7 +102,7 @@ export function ToolCard({ tool: t, suggested, dim, onOpen }: { tool: Tool; sugg
     <>
       <span className="flex items-center justify-between gap-3">
         <span className="text-[11px] font-semibold tracking-widest text-accent-ink uppercase">
-          {t.category === 'pdf' ? 'PDF' : 'Image'}
+          {t.category === 'pdf' ? 'PDF' : t.category === 'svg' ? 'SVG' : 'Image'}
           {t.status === 'soon' && ' · Soon'}
         </span>
         <Icon name={t.icon} className="size-5 text-accent-ink" />

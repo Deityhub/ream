@@ -9,7 +9,7 @@ export const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 foc
 
 export type Filter = Category | 'all'
 export const filterHref = categoryPath
-const filterName: Record<Filter, string> = { all: 'All tools', pdf: 'PDF', image: 'Images' }
+const filterName: Record<Filter, string> = { all: 'All tools', pdf: 'PDF', image: 'Images', svg: 'SVG' }
 
 /** The app's bar: logo on the left; what the page adds (search) and the theme on the right. */
 export function TopBar({ children }: { children?: ReactNode }) {
