@@ -6,7 +6,7 @@ const tool = (id: string) => findTool(id)!
 
 describe('routes', () => {
   test('every page round-trips through its path, which ends in a slash', () => {
-    const routes: Route[] = [{ page: 'landing' }, { page: 'tools', cat: 'all' }, { page: 'tools', cat: 'pdf' }, { page: 'tools', cat: 'image' }, { page: 'tool', tool: tool('merge-pdf') }, { page: 'licence' }, { page: 'notices' }]
+    const routes: Route[] = [{ page: 'landing' }, { page: 'tools', cat: 'all' }, { page: 'tools', cat: 'pdf' }, { page: 'tools', cat: 'image' }, { page: 'tools', cat: 'svg' }, { page: 'tool', tool: tool('merge-pdf') }, { page: 'licence' }, { page: 'notices' }]
     for (const r of routes) {
       const path = pathOf(r)
       expect(parseRoute(path)).toEqual(r)
@@ -61,7 +61,7 @@ describe('routes', () => {
     expect(all.filter((r) => r.page === 'tool')).toHaveLength(ready.length)
     expect(new Set(all.map(pathOf)).size).toBe(all.length)
     expect(all.some((r) => r.page === 'notFound')).toBe(false)
-    expect(all.length).toBe(ready.length + 6)
+    expect(all.length).toBe(ready.length + 7)
     for (const r of all) expect(parseRoute(pathOf(r)).page, pathOf(r)).toBe(r.page) // every file the build writes is a page the app knows
   })
 })

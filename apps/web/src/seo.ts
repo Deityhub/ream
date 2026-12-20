@@ -13,6 +13,7 @@ export const OG_IMAGE = `${SITE}/og.png`
 const CATEGORY_NAME: Record<Category, { title: string; noun: string }> = {
   pdf: { title: 'PDF tools', noun: 'PDF' },
   image: { title: 'Image tools', noun: 'image' },
+  svg: { title: 'SVG tools', noun: 'SVG' },
 }
 
 export type PageSeo = {
@@ -80,14 +81,20 @@ export function pageSeo(route: Route, version: string): PageSeo {
             featureList: ready.map((t) => t.title),
           },
         ],
-        html: `<main class="seo"><h1>The file toolkit that runs on your computer</h1><p>${esc(description)}</p><p>${esc(PRIVACY)}</p><h2>PDF tools</h2>${toolLinks(inCategory('pdf'))}<h2>Image tools</h2>${toolLinks(inCategory('image'))}<p>${link('/tools/', 'See all tools')}</p></main>`,
+        html: `<main class="seo"><h1>The file toolkit that runs on your computer</h1><p>${esc(description)}</p><p>${esc(PRIVACY)}</p><h2>PDF tools</h2>${toolLinks(inCategory('pdf'))}<h2>Image tools</h2>${toolLinks(inCategory('image'))}<h2>SVG tools</h2>${toolLinks(inCategory('svg'))}<p>${link('/tools/', 'See all tools')}</p></main>`,
       }
     }
     case 'tools': {
       const cat = route.cat
       const group = cat === 'all' ? ready : inCategory(cat)
       const name = cat === 'all' ? 'All tools' : CATEGORY_NAME[cat].title
-      const title = cat === 'all' ? 'All file tools: PDF, image and Office | Ream' : cat === 'pdf' ? 'PDF tools: merge, split, compress, edit, convert | Ream' : 'Image tools: resize, convert, compress, crop | Ream'
+      const title = cat === 'all'
+        ? 'All file tools: PDF, image and Office | Ream'
+        : cat === 'pdf'
+          ? 'PDF tools: merge, split, compress, edit, convert | Ream'
+          : cat === 'svg'
+            ? 'SVG tools: convert, resize, crop, optimize | Ream'
+            : 'Image tools: resize, convert, compress, crop | Ream'
       const description =
         cat === 'all'
           ? `${group.length} tools to convert, edit, compress and secure PDFs, images and Office files, all running on your device. Nothing is uploaded.`
