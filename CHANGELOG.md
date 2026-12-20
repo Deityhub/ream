@@ -2,6 +2,11 @@
 
 What changed in each release of Ream. `yarn release patch|minor|major` writes a section from the pull requests merged since the last release; edit it in the release pull request.
 
+## 0.5.0 (2026-12-20)
+
+- feat(svg): integrate SVG features (14 tools, new svg Category) ([#21](https://github.com/Deityhub/ream/pull/21))
+- Skip the release when the version isn't new ([#19](https://github.com/Deityhub/ream/pull/19))
+
 ## 0.4.0 (2026-11-07)
 
 - Feat: Add Word to PDF (.docx) ([#15](https://github.com/Deityhub/ream/pull/15))
