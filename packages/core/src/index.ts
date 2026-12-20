@@ -5,7 +5,7 @@ export { unzip } from './unzip.ts'
 export type { UnzipLimits } from './unzip.ts'
 export { inflate, deflate, deflateRaw, inflateRaw, pngPredictor } from './flate.ts'
 
-export type Category = 'pdf' | 'image'
+export type Category = 'pdf' | 'image' | 'svg'
 
 export type Tool = {
   id: string

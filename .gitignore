@@ -2,6 +2,7 @@ node_modules
 dist
 .yarn/*
 !.yarn/releases
+.ai-company/
 *.log
 .DS_Store
 .render-compare

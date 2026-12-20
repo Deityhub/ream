@@ -63,7 +63,7 @@ describe('pages', () => {
     const xml = sitemapXml(routes, '1.2.3')
     const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
     expect(new Set(urls).size).toBe(urls.length)
-    expect(urls).toHaveLength(ready.length + 4) // the landing page, all tools and the two categories
+    expect(urls).toHaveLength(ready.length + 5) // the landing page, all tools and the three categories
     expect(urls).toContain(`${SITE}/`)
     expect(urls).toContain(`${SITE}/tools/pdf/compress-pdf/`)
     expect(urls).toContain(`${SITE}/tools/image/resize-image/`)
